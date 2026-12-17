@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Загиров Кирилл Александрович — сайт-визитка</title>
+<meta name="description" content="Сайт-визитка студента ГУАП Загирова Кирилла Александровича, группа 4616: прикладной искусственный интеллект и наука о данных, интересы, навыки и планы.">
+<meta name="author" content="Загиров Кирилл Александрович">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Загиров Кирилл Александрович — сайт-визитка">
+<meta property="og:description" content="Студент ГУАП, группа 4616. Прикладной искусственный интеллект и наука о данных.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1b19'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%232dd4bf'%3EК%3C/text%3E%3C/svg%3E">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --paper: #f4f1ea;
+    --paper-2: #ebe6db;
+    --ink: #1c1b19;
+    --muted: #55514a;
+    --line: #d4cdbf;
+    --accent: #0f766e;      /* на светлом фоне, контраст около 5,2:1 */
+    --accent-soft: #2dd4bf; /* на тёмном фоне */
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 1.05rem; }
+  a { color: inherit; }
+  ul { list-style: none; }
+  .wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Шапка */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(244, 241, 234, .94); backdrop-filter: blur(6px);
+         border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .mark { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: .01em; }
+  .mark span { color: var(--accent); }
+  nav ul { display: flex; gap: 26px; font-size: .95rem; }
+  nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a.active { border-bottom-color: var(--accent); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px;
+              font: inherit; color: var(--ink); cursor: pointer; }
+
+  /* Первый экран */
+  .hero { padding: 96px 0 72px; }
+  .kicker { font-family: var(--mono); font-size: .85rem; color: var(--accent); letter-spacing: .04em; margin-bottom: 18px; }
+  h1 { font-family: var(--serif); font-size: clamp(2.3rem, 6.4vw, 4.4rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; }
+  h1 .patr { color: var(--muted); font-weight: 400; display: block; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .tags li { font-family: var(--mono); font-size: .85rem; padding: 7px 14px; border: 1px solid var(--ink); border-radius: 999px; }
+  .tags li:first-child { background: var(--ink); color: var(--paper); }
+  .hero p { max-width: 620px; margin-top: 30px; color: var(--muted); font-size: 1.15rem; }
+
+  /* Разделы: слева номер и название, справа текст */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; }
+  .label { font-family: var(--mono); font-size: .85rem; color: var(--accent); letter-spacing: .04em; }
+  h2 { overflow-wrap: break-word; font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.2; letter-spacing: -.01em; margin-top: 6px; }
+  h3 { font-family: var(--serif); font-size: 1.3rem; margin: 34px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  .body p + p { margin-top: 14px; }
+  .body ul.bullets li { position: relative; padding-left: 22px; margin-top: 8px; }
+  .body ul.bullets li::before { content: ""; position: absolute; left: 0; top: .78em; width: 9px; height: 2px; background: var(--accent); }
+
+  dl.facts { display: grid; grid-template-columns: 150px 1fr; border-top: 1px solid var(--line); }
+  dl.facts dt, dl.facts dd { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  dl.facts dt { color: var(--muted); font-size: .92rem; }
+  dl.facts dd { font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .chips li { background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 16px;
+              font-family: var(--mono); font-size: .92rem; }
+  .note { margin-top: 18px; padding: 16px 20px; border-left: 3px solid var(--accent); background: var(--paper-2); color: var(--muted); }
+  .link { color: var(--accent); text-underline-offset: 3px; font-weight: 600; }
+
+  /* Подвал */
+  footer { background: var(--ink); color: #d8d2c6; padding: 44px 0; margin-top: 30px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; }
+  footer .mark { color: #fff; }
+  footer .mark span { color: var(--accent-soft); }
+  footer a { color: var(--accent-soft); text-underline-offset: 3px; }
+  footer small { display: block; margin-top: 6px; color: #b3ac9f; }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr; gap: 16px; }
+    .hero { padding: 64px 0 48px; }
+    section { padding: 48px 0; }
+    .menu-btn { display: block; }
+    nav ul { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; gap: 0;
+             background: var(--paper); border-bottom: 1px solid var(--line); padding: 6px 20px 14px; }
+    nav ul.open { display: flex; }
+    nav li a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    dl.facts { grid-template-columns: 1fr; }
+    dl.facts dt { padding-bottom: 0; border-bottom: 0; }
+    dl.facts dd { padding-top: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="В начало страницы">К<span>.</span>Загиров</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+    <nav aria-label="Основное меню">
+      <ul id="menu">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#program">Программа</a></li>
+        <li><a href="#plans">Планы</a></li>
+        <li><a href="#skills">Навыки</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">сайт-визитка · 2026</p>
+      <h1>Загиров Кирилл <span class="patr">Александрович</span></h1>
+      <ul class="tags" aria-label="Кратко">
+        <li>группа 4616</li>
+        <li>09.03.03 Прикладная информатика</li>
+        <li>ГУАП</li>
+      </ul>
+      <p>Студент, который идёт в прикладной искусственный интеллект и анализ данных. Здесь я рассказываю, чем интересна мне эта программа, что я уже умею и куда хочу прийти.</p>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap row">
+      <div><span class="label">01</span><h2>Обо мне</h2></div>
+      <div class="body">
+        <dl class="facts">
+          <dt>ФИО</dt><dd>Загиров Кирилл Александрович</dd>
+          <dt>Учебная группа</dt><dd>4616</dd>
+          <dt>Направление подготовки</dt><dd>09.03.03 «Прикладная информатика»</dd>
+          <dt>Образовательная программа</dt><dd>«Прикладной искусственный интеллект и наука о данных»</dd>
+          <dt>Университет</dt><dd>Санкт-Петербургский государственный университет аэрокосмического приборостроения (ГУАП)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="program">
+    <div class="wrap row">
+      <div><span class="label">02 — 03</span><h2>Программа и мой выбор</h2></div>
+      <div class="body">
+        <h3>Как я понимаю образовательную программу</h3>
+        <p>Цель программы — научить нас работать с нейросетями, программировать и внедрять искусственный интеллект в бизнес-процессы. Это открывает большие возможности. Наиболее интересным мне кажется изучение больших нейросетей и программирования.</p>
+
+        <h3>Почему я выбрал именно её</h3>
+        <ul class="bullets">
+          <li>Программа новая и выиграла грант.</li>
+          <li>Она соответствует моим интересам и моей будущей профессии.</li>
+          <li>Искусственный интеллект интересовал меня всегда, и это отличная возможность получать знания по интересной теме.</li>
+          <li>Направление перспективное.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap row">
+      <div><span class="label">04</span><h2>Мои планы</h2></div>
+      <div class="body">
+        <p>Профессионально я вижу себя аналитиком данных, который работает с искусственным интеллектом: после университета хочу стать именно им.</p>
+        <h3>Цели на ближайшие годы</h3>
+        <ul class="bullets">
+          <li>Развивать навыки программирования.</li>
+          <li>Участвовать в хакатонах и других IT-мероприятиях.</li>
+          <li>Создавать собственные пет-проекты.</li>
+          <li>Собрать свою локальную ИИ-модель.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap row">
+      <div><span class="label">05 — 06</span><h2>Навыки и достижения</h2></div>
+      <div class="body">
+        <h3>Чем я уже владею</h3>
+        <ul class="chips" aria-label="Технологии и инструменты">
+          <li>Python</li>
+          <li>Obsidian</li>
+          <li>Postman</li>
+          <li>Docker</li>
+          <li>GitHub</li>
+        </ul>
+
+        <h3>Опыт и интересы</h3>
+        <p>До поступления в университет я не занимался в IT-кружках и на курсах, поэтому профессиональный бэкграунд у меня только начинает складываться. Мне интересны большие нейросети, программирование и локальные ИИ-модели, и именно в этом направлении я хочу развиваться.</p>
+        <p class="note"><strong>Учебный проект: «Вики-ЕГЭ».</strong> Платформа для поиска и публикации учебных материалов для подготовки к ЕГЭ: каталог по предметам и заданиям, поиск, избранное, личный кабинет, регистрация и вход, модерация добавленных материалов. Написан на Python (Streamlit, SQLite), покрыт автоматическими тестами.
+          <a class="link" href="https://github.com/kartofun1338/Wiki-EGE" target="_blank" rel="noopener">Репозиторий на GitHub</a></p>
+
+        <h3>Достижения</h3>
+        <p>Пока я только начинаю путь в IT: в хакатонах и профильных мероприятиях ещё не участвовал, но планирую делать это в ближайшее время.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="mark" href="#top">К<span>.</span>Загиров</a>
+      <small>© 2026 Загиров К. А., группа 4616, ГУАП</small>
+    </div>
+    <a href="https://github.com/kartofun1338" target="_blank" rel="noopener">github.com/kartofun1338</a>
+  </div>
+</footer>
+
+<script>
+  var btn = document.getElementById('menu-btn');
+  var menu = document.getElementById('menu');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  // Подсветка текущего раздела в меню
+  var links = menu.querySelectorAll('a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['about', 'program', 'plans', 'skills'].forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+</script>
+</body>
+</html>
